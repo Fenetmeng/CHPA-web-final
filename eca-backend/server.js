@@ -1,0 +1,15 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const swaggerUi = require('swagger-ui-express');
+const YAML = require('yamljs');
+const booksRouter = require('./routes/books');
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+const swaggerDocument = YAML.load('./swagger.yaml');
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+app.use('/api/books', booksRouter);
+const PORT = process.env.PORT || 4000;
+app.listen(PORT, () => console.log(`Server listening on ${PORT}`));
